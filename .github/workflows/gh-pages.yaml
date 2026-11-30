@@ -1,6 +1,7 @@
 # Build the site with Hugo and publish it on GitHub Pages.
 # Based on HBStack's guide (hbstack.dev, "Deploy Site on GitHub Pages"),
-# with current action versions and Hugo pinned to the version used locally.
+# with the action versions from the Hugo documentation (gohugo.io, "Host on
+# GitHub Pages") and Hugo pinned to the version used locally.
 name: GitHub Pages
 
 on:
@@ -29,27 +30,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0 # full history, for --enableGitInfo
 
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "24"
 
       - name: Setup Dart Sass
         run: sudo snap install dart-sass && sudo snap alias dart-sass sass
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
-        with:
-          hugo-version: "0.154.5"
-          extended: true
+        env:
+          HUGO_VERSION: "0.154.5"
+        run: |
+          wget -q -O "${{ runner.temp }}/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+          hugo version
 
       - name: Install Node.js dependencies
         run: npm ci
@@ -65,7 +69,7 @@ jobs:
             --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
@@ -78,4 +82,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
