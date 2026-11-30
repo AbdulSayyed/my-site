@@ -1,0 +1,38 @@
+main:
+  - name: Links
+    identifier: links
+    weight: 100
+    params:
+      icon:
+        vendor: bs
+        name: link-45deg
+
+  - name: My Blog
+    parent: links
+    url: https://ghafoorsblog.com/
+    weight: 1
+    params:
+      description: Notes and free courses.
+
+  - name: GitHub
+    parent: links
+    url: https://github.com/AbdulSayyed
+    weight: 2
+    params:
+      icon:
+        vendor: bs
+        name: github
+      description: My code.
+
+footer:
+  - name: This site
+    identifier: footer-site
+    weight: 10
+  - name: Docs
+    parent: footer-site
+    pageRef: /docs
+    weight: 1
+  - name: Blog
+    parent: footer-site
+    pageRef: /blog
+    weight: 2
