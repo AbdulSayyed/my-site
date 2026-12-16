@@ -128,3 +128,5 @@ hugopress:
       hooks:
         hb-blog-sidebar:
           weight: 2
+analytics:
+  cloudflare_token: 5a79709b075e4f26933bc0151758e963

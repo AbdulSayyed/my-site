@@ -1,1 +1,7 @@
 {{/* Put custom HTML markup before the end of <head>. */}}
+{{- /* Cloudflare Web Analytics (lesson 6.3): production builds only. */}}
+{{- if hugo.IsProduction }}
+  {{- with site.Params.analytics.cloudflare_token }}
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
+  {{- end }}
+{{- end }}
