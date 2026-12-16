@@ -57,18 +57,20 @@ hb:
       main_sections: # leave it empty to include all regular pages.
         - blog
     giscus:
-      repo: hbstack/theme
-      repo_id: R_kgDOJP3qtA
-      category_id: DIC_kwDOJP3qtM4CVavM
+      repo: AbdulSayyed/my-site
+      repo_id: R_kgDOWB70ag
+      category: Announcements
+      category_id: DIC_kwDOWB70as4DNnvM
   docs:
     giscus:
-      repo: hbstack/theme
-      repo_id: R_kgDOJP3qtA
-      category_id: DIC_kwDOJP3qtM4CVavM
+      repo: AbdulSayyed/my-site
+      repo_id: R_kgDOWB70ag
+      category: Announcements
+      category_id: DIC_kwDOWB70as4DNnvM
   content_panel:
     repo:
       service: github # github or gitlab.
-      repo: hbstack/theme
+      repo: AbdulSayyed/my-site
       branch: main
       # subpath: exampleSite
   # gallery:
