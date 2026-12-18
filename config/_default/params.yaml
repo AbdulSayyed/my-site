@@ -107,6 +107,10 @@ mermaid:
 hugopress:
   modules:
     hb-custom:
+      attributes:
+        # see layouts/partials/hugopress/modules/hb-custom/attributes/hb-main.html.
+        hb-main:
+          cacheable: true
       hooks:
         # see layouts/partials/hugopress/modules/hb-custom/hooks/head-end.html.
         head-end:
