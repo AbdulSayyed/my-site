@@ -5,3 +5,18 @@
 /*! PUT YOU STYLE HERE TO AVOID GETTING REMOVING BY PURGECSS. */
 
 /*! purgecss end ignore */
+
+/*! purgecss start ignore */
+// Lesson 6.4: the code style's red (#fb4934) is 4.29:1 on its dark
+// background (#282828). Normal text needs at least 4.5:1. HBStack loads module
+// styles in alphabetical order, so syntax-highlighting comes after custom:
+// :root makes these rules more specific, so they win.
+:root .chroma,
+:root code.code-inline {
+  .nt,
+  .ne,
+  .nl {
+    color: #ff6b5b; // 5.27:1
+  }
+}
+/*! purgecss end ignore */

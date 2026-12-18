@@ -22,7 +22,6 @@ hb:
   footer:
     # see https://hbstack.dev/en/docs/modules/socials/.
     socials:
-      _color: true # when false, remove the color of social icons.
       github: AbdulSayyed
       #twitter: razonyang
       rss: true
@@ -35,7 +34,7 @@ hb:
       profile:
         title: A. Ghafoor Sayyed
         # description: Profile description other than site description.
-        company: '[Hugo & HBStack services](/services/)'
+        company: '[Hugo & HBStack services](https://ghafoorsblog.com/services/)'
         location: Reigate
         socials:
           github: AbdulSayyed

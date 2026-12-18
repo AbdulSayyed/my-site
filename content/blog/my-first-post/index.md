@@ -60,6 +60,8 @@ The same flow as your picture, but drawn from text:
 
 ```mermaid
 flowchart TD
+    accTitle: How an MCP request travels
+    accDescr: The user asks the MCP client. The client sends JSON-RPC through the transport, stdio or SSE, to the MCP server, which answers with tools, resources and prompts. The client gives this context to the language model, and its response goes back to the user.
     User -->|Query| Client[MCP Client]
     Client -->|JSON-RPC| Transport
     Transport -->|stdio / SSE| Server[MCP Server]
